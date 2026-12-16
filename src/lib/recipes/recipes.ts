@@ -790,7 +790,7 @@ export const examples: Example[] = [
     id: "software-factory",
     name: "Software Factory",
     description:
-      "Unattended issue-to-pull-request factory. Omnigent automations run Claude Code in Databricks Sandbox to implement each GitHub issue, Codex reviews every diff, Unity Gateway governs model access, and a Factory Console app tracks runs and approves rules learned from human reviews.",
+      "Unattended software factory that turns feature requests into reviewed pull requests on any GitHub repository. Omnigent automations run Claude Code in Databricks Sandbox to build each feature, Codex reviews every diff, Unity Gateway governs model access, and a Factory Console app tracks runs and approves rules learned from your team's reviews.",
     templateUrl:
       "https://github.com/databricks/app-templates/tree/main/software-factory",
     initCommand:
