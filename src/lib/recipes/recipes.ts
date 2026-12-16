@@ -786,6 +786,23 @@ export const examples: Example[] = [
     previewImageLightUrl: "/img/examples/rag-chat-preview-light.png",
     previewImageDarkUrl: "/img/examples/rag-chat-preview-dark.png",
   }),
+  createExample({
+    id: "software-factory",
+    name: "Software Factory",
+    description:
+      "Unattended issue-to-pull-request factory. Omnigent automations run Claude Code in Databricks Sandbox to implement each GitHub issue, Codex reviews every diff, Unity Gateway governs model access, and a Factory Console app tracks runs and approves rules learned from human reviews.",
+    templateUrl:
+      "https://github.com/databricks/app-templates/tree/main/software-factory",
+    initCommand:
+      "git clone --depth 1 https://github.com/databricks/app-templates.git\ncd app-templates/software-factory",
+    cookbookIds: [],
+    recipeIds: [
+      "foundation-models-api",
+      "onboard-your-coding-agent",
+      "spin-up-databricks-app",
+    ],
+    isDraft: true,
+  }),
 ];
 
 type Draftable = { isDraft?: boolean };
