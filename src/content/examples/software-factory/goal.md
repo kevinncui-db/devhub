@@ -4,7 +4,7 @@ This template demonstrates an unattended software factory built on Databricks: y
 
 Each feature request moves through a build pipeline run by Omnigent, with every model call governed by [Unity Gateway](/docs/unity-gateway/overview):
 
-1. **Teammates file feature requests** with the **Feature request** issue form or the Factory Console's **Feature request** page. Each request says what the feature should do and how you'll know it works, and gets the `factory` label.
+1. **Teammates file feature requests** with the **Feature request** issue form or the Factory Console's **Feature request** page. Each request says what the feature should do and how you'll know it works, and gets the `factory` label. Optionally, an intake automation (not set up by default) also files requests posted in a Slack channel or matched by a Jira query, using the Slack or Atlassian MCP in Unity Gateway, and replies to the requester with the issue and pull request links.
 2. **An [Omnigent](/docs/omnigent/overview) automation** fires every 30 minutes and starts the `software-factory` agent on a fresh [Databricks Sandbox](/docs/agents/sandbox). The sandbox clones your repository and mounts the factory's Unity Catalog volume, which holds its config, run records, and learned rules.
 3. **The foreman agent plans** the oldest unclaimed request. It moves the label to `factory:working`, comments with a link to the live session, and writes a contract with acceptance criteria, a test plan, and every rule your team has approved.
 4. **An implementer sub-agent** running Claude Code builds the feature and its tests on a branch, following the repository's `AGENTS.md`, and commits them. The foreman then runs the repository's checks in a clean worktree.
@@ -28,6 +28,7 @@ Setup and provisioning are documented in the repository’s **`README.md`**. A s
 To make this template your own:
 
 - **Repository**: Copy the `target-repo/` kit (the **Feature request** issue form and an `AGENTS.md` starter) into your repository, and point `--repo` at it. Describe your conventions, off-limits areas, and checks in `AGENTS.md`, because the factory follows that file.
+- **Request intake (optional)**: To take requests from Slack or Jira as well as GitHub, connect `system.ai.slack` or `system.ai.atlassian` under **Unity Gateway > MCPs**, then run `setup/setup_intake.py` with a channel ID or a JQL query. The factory works without it.
 - **Checks**: Pass the commands that must pass before a pull request opens with `--check-command`, for example `npm test && npm run lint`.
 - **GitHub access**: Link a fine-grained token scoped to your repository (Contents, Issues, and Pull requests: read and write) under **Settings > Linked accounts**. Every Databricks Sandbox's `git` and `gh` use that linked credential automatically, so the factory pushes and opens pull requests as you without handling the token.
 - **Volume**: Choose the Unity Catalog catalog and schema for the factory's state volume.
