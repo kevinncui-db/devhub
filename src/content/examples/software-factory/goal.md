@@ -29,7 +29,7 @@ To make this template your own:
 
 - **Repository**: Copy the `target-repo/` kit (the **Feature request** issue form and an `AGENTS.md` starter) into your repository, and point `--repo` at it. Describe your conventions, off-limits areas, and checks in `AGENTS.md`, because the factory follows that file.
 - **Checks**: Pass the commands that must pass before a pull request opens with `--check-command`, for example `npm test && npm run lint`.
-- **GitHub token**: Store a fine-grained token scoped to that repository (Contents, Pull requests, and Issues: read and write) in a Databricks secret scope.
+- **GitHub access**: Link a fine-grained token scoped to your repository (Contents, Issues, and Pull requests: read and write) under **Settings > Linked accounts**. Every Databricks Sandbox's `git` and `gh` use that linked credential automatically, so the factory pushes and opens pull requests as you without handling the token.
 - **Volume**: Choose the Unity Catalog catalog and schema for the factory's state volume.
 - **Harnesses and models**: Swap the implementer or reviewer to any Omnigent harness. Keep them on different vendors so every diff gets a second opinion.
 - **Budgets and cadence**: Tune the per-session cost cap, the build and learning schedules, and the number of review rounds.
