@@ -801,6 +801,18 @@ export const examples: Example[] = [
       "onboard-your-coding-agent",
       "spin-up-databricks-app",
     ],
+    previewImageLightUrl: "/img/examples/software-factory-board-light.png",
+    previewImageDarkUrl: "/img/examples/software-factory-board-dark.png",
+    galleryImages: [
+      {
+        lightUrl: "/img/examples/software-factory-board-light.png",
+        darkUrl: "/img/examples/software-factory-board-dark.png",
+      },
+      {
+        lightUrl: "/img/examples/software-factory-run-light.png",
+        darkUrl: "/img/examples/software-factory-run-dark.png",
+      },
+    ],
     isDraft: true,
   }),
 ];

@@ -17,8 +17,8 @@ Each feature request moves through a build pipeline run by Omnigent, with every 
 The factory's limits are Omnigent policies on the agent, not instructions in a prompt:
 
 - A cost budget caps model spend per session, on top of the automation's per-run limit.
-- Writes are allowed only to the target repository. Force pushes and tag pushes are denied.
-- A CEL policy denies merges and pushes to the default branch, so only a person can merge.
+- The linked GitHub token covers only the target repository, so the factory can't write anywhere else.
+- A CEL policy denies merges, force and tag pushes, and pushes to the default branch, so only a person can merge.
 - The implementer can commit but not push, and the reviewer is read-only.
 
 ### What to Adapt
